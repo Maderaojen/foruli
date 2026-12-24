@@ -18,5 +18,5 @@ The first public version.
 
 Good to know:
 
-- Nobody has used this version on macOS or Windows yet.
+- Nobody has used this version on macOS yet.
 - Grouping with AI has only been tried with Claude Code.
