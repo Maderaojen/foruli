@@ -66,6 +66,9 @@ func eventually(t *testing.T, what string, ok func() bool) {
 func start(t *testing.T) *model {
 	t.Helper()
 	dir := core.Real(t.TempDir())
+	// As short as a person's: ~/001. Before anything is saved, which has ~ in it too.
+	t.Setenv("HOME", filepath.Dir(dir))
+	t.Setenv("USERPROFILE", filepath.Dir(dir))
 	for _, d := range []string{"api/inner", "app", "web"} {
 		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
 			t.Fatal(err)

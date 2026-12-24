@@ -50,7 +50,6 @@ func withAI(t *testing.T, says string) *model {
 	t.Helper()
 	m := start(t)
 	t.Cleanup(m.discard)
-	shortPaths(t, m)
 	if err := os.Mkdir(filepath.Join(m.Dir, "docs"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -379,13 +378,6 @@ func TestWhatIsLeftOutIsNotSent(t *testing.T) {
 	if !has(sent, "docs") || !has(sent, "taken") || has(sent, ".hidden") || has(sent, "api") {
 		t.Error(sent)
 	}
-}
-
-// shortPaths makes the test's folders as short as a person's: ~/001.
-func shortPaths(t *testing.T, m *model) {
-	t.Helper()
-	t.Setenv("HOME", filepath.Dir(m.Dir))
-	t.Setenv("USERPROFILE", filepath.Dir(m.Dir))
 }
 
 // permission is the dialog that asks for it, for a tool that may open files or not.
