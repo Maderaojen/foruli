@@ -1,0 +1,58 @@
+{
+  "format": "platform-project/1",
+  "id": "foruli",
+  "branch": "main",
+  "build": {
+    "lsgr": {
+      "runs_with": [
+        "go",
+        "shell"
+      ],
+      "needs": [],
+      "run": "GOOS=linux GOARCH=amd64 scripts/build.sh .release/bin/lsgr",
+      "outputs": [
+        ".release/bin"
+      ],
+      "timeout": 600,
+      "retry_safe": true,
+      "env": {
+        "go": "1.26.12"
+      }
+    }
+  },
+  "run": {
+    "lsgr": {
+      "kind": "command",
+      "from": "lsgr",
+      "path": ".release/bin/lsgr"
+    }
+  },
+  "health": {
+    "lsgr": {
+      "command": "lsgr/.release/bin/lsgr --version >/dev/null",
+      "seconds": 30
+    }
+  },
+  "test": {
+    "checks": {
+      "runs_with": [
+        "go",
+        "shell"
+      ],
+      "needs": [],
+      "tiers": [
+        "pr"
+      ],
+      "run": "scripts/check.sh",
+      "retry_safe": true,
+      "max_shards": 1,
+      "env": {
+        "go": "1.26.12"
+      }
+    }
+  },
+  "fleet": {
+    "repo": "github:Maderaojen/foruli",
+    "name": "foruli"
+  }
+}

@@ -1,0 +1,67 @@
+# A tag such as v0.12.0 makes a release: the tag has to be VERSION and on main, the
+# checks have to pass, CHANGELOG.md needs a part for it. Only the last job, which
+# runs nothing from the repository, may write.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # to see whether the tag is on main
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.26.12'
+          cache: false # nothing from other runs goes into a release
+      - name: The tag is VERSION, on main and in the changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(cat VERSION)"
+          [ "$TAG" = "v$version" ] || { echo "The tag is $TAG, but VERSION is $version" >&2; exit 1; }
+          git merge-base --is-ancestor HEAD origin/main || { echo "$TAG is not on main" >&2; exit 1; }
+          mkdir -p .release/notes
+          awk -v title="## $version" '/^## /{ on = $0 == title; next } on' CHANGELOG.md >.release/notes/notes.md
+          grep -q '[^[:space:]]' .release/notes/notes.md || { echo "CHANGELOG.md has nothing under $version" >&2; exit 1; }
+      - run: scripts/check.sh
+      - run: scripts/release.sh .release/dist
+      - name: Install what was built
+        run: FORULI_RELEASE=../.release/dist go test -count=1 -v -run TestRealRelease ./scripts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            .release/dist
+            .release/notes
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd release/dist && sha256sum -c SHA256SUMS)
+          gh release create "$TAG" release/dist/* --verify-tag --title "Foruli ${TAG#v}" --notes-file release/notes/notes.md

@@ -1,0 +1,45 @@
+# Linux and macOS: ~/.config/foruli/groups.toml (or $XDG_CONFIG_HOME/foruli/groups.toml)
+# Windows:         %APPDATA%\foruli\groups.toml
+#
+# Every part is optional. Without this file lsgr uses the values under [rules].
+
+version = 1
+# language = "zh-TW"          # "en" or "zh-TW"; without it, the system's language
+
+[rules]
+prefix = true                  # group folders that share the text before a separator
+separators = ["-"]
+min_members = 2                # a prefix needs this many folders to become a group
+# ungrouped_label = "later"    # your own name for folders without a group
+ungrouped_position = "last"    # or "first"
+fold_suffixes = []             # ["-worktrees"] shows app-worktrees as a note on app
+
+# Files get a group by type, after the folders. Built in: images, videos, audio,
+# documents, data, code, archives. Everything else is under "other files".
+[files]
+group = true                   # false puts files under ungrouped
+
+# Add a type, or replace a built-in one by using its name.
+[files.types]
+design = ["fig", "sketch", "psd"]
+
+# Names that mean the same thing in every folder.
+[global.groups]
+documentation = ["docs", "wiki"]
+
+# One folder's own groups. These win over [global.groups] and [rules].
+[[scopes]]
+path = "~/projects"
+pinned = ["billing"]           # also shown at the top
+# pinned_closed = true         # show only the heading of the pins
+ungrouped = ["shop-notes"]     # keep out of every group, even if a rule matches
+
+[scopes.groups]
+shop = ["shop-api", "shop-web", "billing"]
+tools = ["dotfiles", "scripts"]
+
+[[scopes]]
+path = "~/clients/acme"
+
+[scopes.groups]
+backend = ["api", "worker"]
