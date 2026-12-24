@@ -6,8 +6,7 @@ the product uses the name, text about what to type uses the command.
 A command-line tool for everyone, not for one person's computers. Design and
 decisions: `docs/design.md`.
 
-- This repository becomes public: its history was cleaned for that on 2026-12-24. No personal paths, host names or private
-  addresses in files, commits or pull requests. Commit with the noreply address;
+- This repository is public. No personal paths, host names or private addresses in files, commits or pull requests. Commit with the noreply address;
   set it in a fresh clone (`git config user.email`). `scripts/check-private.sh`
   finds home folders and e-mail addresses, not host names.
 - `internal/core` never prints and knows no terminal. Texts are in `locales/`, the

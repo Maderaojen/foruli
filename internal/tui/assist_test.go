@@ -380,18 +380,10 @@ func TestWhatIsLeftOutIsNotSent(t *testing.T) {
 	}
 }
 
-// shortPaths makes the test's folders as short as a person's: ~/001.
-func shortPaths(t *testing.T, m *model) {
-	t.Helper()
-	t.Setenv("HOME", filepath.Dir(m.Dir))
-	t.Setenv("USERPROFILE", filepath.Dir(m.Dir))
-}
-
 // permission is the dialog that asks for it, for a tool that may open files or not.
 func permission(t *testing.T, textOnly bool, w, h int) *model {
 	t.Helper()
 	m := withAI(t, sites)
-	shortPaths(t, m)
 	m.Update(tea.WindowSizeMsg{Width: w, Height: h})
 	press(m, "*")
 	m.assist.tool.TextOnly = textOnly
@@ -431,7 +423,6 @@ func TestThePermissionQuestionFitsAnOrdinaryTerminal(t *testing.T) {
 	for _, language := range text.Languages {
 		m := withAI(t, sites)
 		m.Text = text.Of(language)
-		shortPaths(t, m)
 		m.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
 		press(m, "*", "enter")
 		if s := screen(m); strings.Contains(s, "↑↓") || !strings.Contains(s, "ai.toml") {

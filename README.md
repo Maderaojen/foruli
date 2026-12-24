@@ -89,9 +89,9 @@ that folder is not on your PATH, it shows the line to add; on Windows it adds th
 folder itself. You can read [install.sh](install.sh) and
 [install.ps1](install.ps1) first.
 
-There are versions for 64-bit Intel, AMD and ARM processors. Foruli is made and
-tried on Linux. On macOS and Windows its automated tests run for every change, but
-nobody has used this version there yet: if something is wrong, please
+There are versions for 64-bit Intel, AMD and ARM processors. Foruli is made on
+Linux and has been tried on Windows 11. On macOS only the automated tests have run,
+as they do for every change on all three: if something is wrong, please
 [say so](https://github.com/Maderaojen/foruli/issues).
 
 **Update:** run the same line again. It leaves your groups as they are.

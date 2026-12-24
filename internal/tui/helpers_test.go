@@ -66,6 +66,9 @@ func eventually(t *testing.T, what string, ok func() bool) {
 func start(t *testing.T) *model {
 	t.Helper()
 	dir := core.Real(t.TempDir())
+	// As short as a person's: ~/001. Before anything is saved, which has ~ in it too.
+	t.Setenv("HOME", filepath.Dir(dir))
+	t.Setenv("USERPROFILE", filepath.Dir(dir))
 	for _, d := range []string{"api/inner", "app", "web"} {
 		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
 			t.Fatal(err)
@@ -74,7 +77,7 @@ func start(t *testing.T) *model {
 	if err := os.WriteFile(filepath.Join(dir, "notes.md"), []byte("hello notes\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(t.TempDir(), "groups.toml")
+	file := filepath.Join(core.Real(t.TempDir()), "groups.toml")
 	if err := (core.Store{File: file}).Add(dir, "shop", []string{"app", "web"}); err != nil {
 		t.Fatal(err)
 	}

@@ -85,8 +85,8 @@ irm https://github.com/Maderaojen/foruli/releases/latest/download/install.ps1 | 
 裡，會顯示要加入的那一行；在 Windows 則會直接加入。想先看過內容，請見
 [install.sh](install.sh) 和 [install.ps1](install.ps1)。
 
-支援 64 位元的 Intel、AMD 和 ARM 處理器。Foruli 在 Linux 上開發和試用；在 macOS 和
-Windows 上，每次變更都會執行自動測試，但這個版本還沒有人實際用過，如果遇到問題，請
+支援 64 位元的 Intel、AMD 和 ARM 處理器。Foruli 在 Linux 上開發，也在
+Windows 11 上實際試過；每次變更都會在三個系統上執行自動測試，但在 macOS 上還沒有人實際用過，如果遇到問題，請
 [告訴我們](https://github.com/Maderaojen/foruli/issues)。
 
 **更新：** 再執行一次同一行指令，你的群組會保持原樣。
