@@ -195,12 +195,17 @@ Foruli 也能正常使用。
 
 Foruli 有英文和臺灣繁體中文，會依照系統的語言顯示。
 
-## 同系列的工具
+## 同一位作者的其他工具
 
+- [Tessera Janus](https://github.com/Maderaojen/tessera-janus)：在同一台電腦上同時使用多個 Claude Code、
+  Codex 或 Copilot CLI 帳號。
+- [Tessera Hestia](https://github.com/Maderaojen/tessera-hestia)：用手機操作電腦終端機裡的 AI 工具。
 - [specula](https://github.com/Maderaojen/specula)：在終端機裡看檔案，包括文字、圖片、
-  PDF、Office 文件和壓縮檔。Foruli 的預覽就是用它做的。
+  PDF、Office 文件和壓縮檔。
 - [instrumenta](https://github.com/Maderaojen/instrumenta)：在 Linux 上管理 USB 隨身碟，
   可以掛載、檢查、備份、格式化，以及製作系統安裝碟。
+
+Foruli 的預覽就是用 specula 做的。
 
 ## 參與開發
 
