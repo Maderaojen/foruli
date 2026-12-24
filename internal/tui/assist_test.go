@@ -50,6 +50,7 @@ func withAI(t *testing.T, says string) *model {
 	t.Helper()
 	m := start(t)
 	t.Cleanup(m.discard)
+	shortPaths(t, m)
 	if err := os.Mkdir(filepath.Join(m.Dir, "docs"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -391,7 +392,6 @@ func shortPaths(t *testing.T, m *model) {
 func permission(t *testing.T, textOnly bool, w, h int) *model {
 	t.Helper()
 	m := withAI(t, sites)
-	shortPaths(t, m)
 	m.Update(tea.WindowSizeMsg{Width: w, Height: h})
 	press(m, "*")
 	m.assist.tool.TextOnly = textOnly
@@ -431,7 +431,6 @@ func TestThePermissionQuestionFitsAnOrdinaryTerminal(t *testing.T) {
 	for _, language := range text.Languages {
 		m := withAI(t, sites)
 		m.Text = text.Of(language)
-		shortPaths(t, m)
 		m.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
 		press(m, "*", "enter")
 		if s := screen(m); strings.Contains(s, "↑↓") || !strings.Contains(s, "ai.toml") {

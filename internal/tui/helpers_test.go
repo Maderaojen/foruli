@@ -74,7 +74,7 @@ func start(t *testing.T) *model {
 	if err := os.WriteFile(filepath.Join(dir, "notes.md"), []byte("hello notes\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(t.TempDir(), "groups.toml")
+	file := filepath.Join(core.Real(t.TempDir()), "groups.toml")
 	if err := (core.Store{File: file}).Add(dir, "shop", []string{"app", "web"}); err != nil {
 		t.Fatal(err)
 	}
