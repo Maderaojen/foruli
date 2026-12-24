@@ -210,14 +210,18 @@ setting. Your comments in the file are kept when `lsgr add` changes it.
 Foruli speaks English and Traditional Chinese (臺灣繁體中文) and follows your
 system's language.
 
-## Its family
+## Other tools by the same maker
 
-- [specula](https://github.com/Maderaojen/specula) looks at files in the terminal:
-  text, pictures, PDF, Office documents, archives. Foruli's previews are made with
-  it.
-- [instrumenta](https://github.com/Maderaojen/instrumenta) looks after USB drives on
-  Linux: mount, check, back up, format, and make one that installs an
-  operating system.
+- [Tessera Janus](https://github.com/Maderaojen/tessera-janus): several accounts of Claude Code, Codex or Copilot CLI
+  side by side on one computer.
+- [Tessera Hestia](https://github.com/Maderaojen/tessera-hestia): use the AI tools in
+  your computer's terminal from your phone.
+- [specula](https://github.com/Maderaojen/specula): looks at files in the terminal:
+  text, pictures, PDF, Office documents, archives.
+- [instrumenta](https://github.com/Maderaojen/instrumenta): looks after USB drives on
+  Linux: mount, check, back up, format, and make one that installs an operating system.
+
+Foruli's previews are made with specula.
 
 ## Contributing
 
